@@ -21,8 +21,8 @@ public class QuantityMeasurmentApp {
                 System.out.println("obj.getClass() != this.getClass()");
                 return false;
             }
-            Feet other = (Feet) obj;
-            return Double.compare(this.value, other.value) == 0;
+            Feet other = (Feet)obj;
+            return Double.compare(this.value, other.value)==0;
         }
     }
     public static void main(String[] args){
