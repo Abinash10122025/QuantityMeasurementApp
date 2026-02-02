@@ -1,36 +1,35 @@
 package org.example;
 
 public class QuantityMeasurmentApp {
-    public static class Feet{
-        private final double value;
 
-        public Feet(double value) {
-            this.value = value;
-        }
-        @Override
-        public boolean equals(Object obj){
-            if(this == obj) {
-                System.out.println("this != obj" + obj);
-                return true;
-            }
-            if(obj == null) {
-                System.out.println("obj == null");
-                return false;
-            }
-            if(obj.getClass() != this.getClass()) {
-                System.out.println("obj.getClass() != this.getClass()");
-                return false;
-            }
-            Feet other = (Feet) obj;
-            return Double.compare(this.value, other.value) == 0;
-        }
+    public static boolean demonstrateLengthEquility(Length l1, Length l2){
+        return l1.equals(l2);
+    }
+
+    private static void demonstrateFeetInchesComparison() {
+        Length feet = new Length(1.0, Length.LengthUnit.FEET);
+        Length inches = new Length(1.0, Length.LengthUnit.INCHES);
+        System.out.println("Input : Quantity(1.0, \"feet\") and Quantity(12.0, \"inches\")");
+        System.out.println("Output : Equal ("+demonstrateLengthEquility(feet,inches)+")");
+    }
+
+    private static void demonstrateInchesEquality() {
+        Length inches1 = new Length(1.0, Length.LengthUnit.INCHES);
+        Length inches2 = new Length(1.0, Length.LengthUnit.INCHES);
+        System.out.println("Input : Quantity(1.0, \"inches\") and Quantity(1.0, \"inches\")");
+        System.out.println("Output : Equal ("+demonstrateLengthEquility(inches1,inches2)+")");
+    }
+
+    private static void demonstrateFeetEquality() {
+        Length feet1 = new Length(1.0, Length.LengthUnit.FEET);
+        Length feet2 = new Length(1.0, Length.LengthUnit.FEET);
+        System.out.println("Input : Quantity(1.0, \"feet\") and Quantity(1.0, \"feet\")");
+        System.out.println("Output : Equal ("+demonstrateLengthEquility(feet1,feet2)+")");
     }
     public static void main(String[] args){
-        Feet feetValue1 = new Feet(1);
-        Feet feetValue2 = new Feet(1);
-        Feet feetValue3 = new Feet(1);
-        boolean response = feetValue1.equals(feetValue2);
-        boolean response2 = feetValue1.equals(feetValue3);
-        System.out.println("Result of measurement is : " +response +response2);
+        demonstrateFeetEquality();
+        demonstrateInchesEquality();
+        demonstrateFeetInchesComparison();
+
     }
 }
