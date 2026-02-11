@@ -1,21 +1,11 @@
 package org.example;
 
+import java.util.Objects;
+
 public class Length {
     private final double value;
     private final LengthUnit unit;
-    public enum LengthUnit{
-        FEET(12.0),
-        INCHES(1.0),
-        YARDS(36.0),
-        CENTIMETERS(0.393701);
-        private final double conversionFactor;
-        LengthUnit(double conversionFactor){
-            this.conversionFactor = conversionFactor;
-        }
-        public double getConversionFactor(){
-            return conversionFactor;
-        }
-    }
+    private static final double EPSILON = 0.000001;
     public Length(double value, LengthUnit unit){
         if(!Double.isFinite(value)){
             throw new IllegalArgumentException("Number must be a finite number");
@@ -32,56 +22,52 @@ public class Length {
     public LengthUnit getUnit(){
         return unit;
     }
-    private double toBaseUnitInches(){
-        return round(value * unit.getConversionFactor());
+    public Length add(Length other){
+        if(other == null){
+            throw new IllegalArgumentException("Other length cannot be null");
+        }
+        double thisInBase = unit.toBase(this.value);
+        double otherInBase = other.unit.toBase(other.value);
+        double sumInBase = thisInBase + otherInBase ;
+        double resultValue = unit.fromBase(sumInBase);
+        return new Length(round(resultValue),this.unit);
     }
     public Length convertTo(LengthUnit targetUnit){
         if(targetUnit == null){
             throw new IllegalArgumentException("Target unit cannot be null");
         }
-        double inches = toBaseUnitInches();
-        double converted = inches / targetUnit.getConversionFactor();
+        double baseValue = unit.toBase(this.value);
+        double converted = targetUnit.fromBase(baseValue);
         return new Length(round(converted), targetUnit);
     }
-    public static double convert(double value, LengthUnit fromUnit, LengthUnit toUnit){
-        if(!Double.isFinite(value)){
-            throw new IllegalArgumentException("Value must be a finite number");
-        }
-        if(fromUnit == null || toUnit == null) {
-            throw new IllegalArgumentException("Units cannot be null");
-        }
-        double inches = value* fromUnit.getConversionFactor();
-        return round(inches / toUnit.getConversionFactor());
-    }
-    /*private double convertToBaseUnit(){
-        return value * unit.getConversionFactor();
-    }
-    public boolean compare(Length that){
-        return Double.compare(this.convertToBaseUnit(), that.convertToBaseUnit()) == 0;
-    }*/
     @Override
     public boolean equals(Object obj){
-        /*if(this.getClass() != obj.getClass()){
+        if(this.getClass() != obj.getClass()){
             return false;
-        }*/
+        }
         if(this == obj){
             return true;
+        }
+        if(obj == null){
+            return false;
         }
         if (!(obj instanceof Length)){
             return false;
         }
-        Length other = (Length) obj;
-        return Double.compare(this.toBaseUnitInches(), other.toBaseUnitInches()) == 0;
+        Length length = (Length) obj;
+        double baseThis = unit.toBase(this.value);
+        double baseThat = length.unit.toBase(length.value);
+        return Math.abs(baseThis - baseThat) < EPSILON;
     }
     @Override
     public int hashCode(){
-        return Double.hashCode(toBaseUnitInches());
+        return Objects.hash(round(unit.toBase(value)));
+    }
+    private double round(double val){
+        return Math.round(val * 1000.0) / 1000.0;
     }
     @Override
     public String toString(){
-        return "Length{"+value+" "+unit+"}";
-    }
-    private static double round(double value){
-        return Math.round(value*100.0) / 100.0;
+        return "Quantity ( "+value+", "+unit+" ) ";
     }
 }
