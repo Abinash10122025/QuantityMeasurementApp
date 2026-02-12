@@ -9,10 +9,10 @@ public enum LengthUnit{
     LengthUnit(double toInchesFactor){
         this.toInchesFactor = toInchesFactor;
     }
-    public double toBase(double value){
+    public double toInches(double value){
         return value * toInchesFactor;
     }
-    public double fromBase( double baseValue){
+    public double fromInches( double baseValue){
         return baseValue / toInchesFactor;
     }
 }
