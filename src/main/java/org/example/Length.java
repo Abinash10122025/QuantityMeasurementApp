@@ -5,7 +5,7 @@ import java.util.Objects;
 public class Length {
     private final double value;
     private final LengthUnit unit;
-    private static final double EPSILON = 1e-6;
+    private static final double EPSILON = 0.0001;
     public Length(double value, LengthUnit unit){
         if(!Double.isFinite(value)){
             throw new IllegalArgumentException("Number must be a finite number");
@@ -35,19 +35,16 @@ public class Length {
         double targetValue = targetUnit.fromInches(sumInches);
         return new Length(round(targetValue),targetUnit);
     }
-    /*public Length convertTo(LengthUnit targetUnit){
+    public Length convertTo(LengthUnit targetUnit){
         if(targetUnit == null){
             throw new IllegalArgumentException("Target unit cannot be null");
         }
-        double baseValue = unit.toBase(this.value);
-        double converted = targetUnit.fromBase(baseValue);
+        double baseValue = unit.toInches(this.value);
+        double converted = targetUnit.fromInches(baseValue);
         return new Length(round(converted), targetUnit);
-    }*/
+    }
     @Override
     public boolean equals(Object obj){
-        /*if(this.getClass() != obj.getClass()){
-            return false;
-        }*/
         if(this == obj){
             return true;
         }
@@ -58,9 +55,9 @@ public class Length {
             return false;
         }
         Length that = (Length) obj;
-        double thisInches = this.unit.toInches(this.value);
+        double thisInches = unit.toInches(this.value);
         double thatInches = that.unit.toInches(that.value);
-        return Math.abs(thisInches - thisInches) < EPSILON;
+        return Math.abs(thisInches - thatInches) < EPSILON;
     }
     @Override
     public int hashCode(){

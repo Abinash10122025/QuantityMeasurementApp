@@ -15,4 +15,7 @@ public enum LengthUnit{
     public double fromInches( double baseValue){
         return baseValue / toInchesFactor;
     }
+    public double getConversionFactor(){
+        return toInchesFactor;
+    }
 }
