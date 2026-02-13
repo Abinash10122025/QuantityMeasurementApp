@@ -8,9 +8,7 @@ import static org.junit.Assert.*;
 
 public class QuantityMeasurmentAppTest {
     private static final double EPSILON = 0.0001;
-    /* =========================================================
-       1–4 : LengthUnit Enum Constants
-       ========================================================= */
+    /* 1–4 : LengthUnit Enum Constants*/
     @Test
     public void testLengthUnitEnum_FeetConstant() {
         assertEquals(12.0, LengthUnit.FEET.getConversionFactor(), EPSILON);
@@ -27,9 +25,7 @@ public class QuantityMeasurmentAppTest {
     public void testLengthUnitEnum_CentimetersConstant() {
         assertEquals(0.393701, LengthUnit.CENTIMETERS.getConversionFactor(), EPSILON);
     }
-    /* =========================================================
-       5–8 : Convert TO Base Unit (Inches)
-       ========================================================= */
+    /* 5–8 : Convert TO Base Unit (Inches) */
     @Test
     public void testConvertToBaseUnit_FeetToInches() {
         assertEquals(60.0, LengthUnit.FEET.toInches(5.0), EPSILON);
@@ -46,9 +42,7 @@ public class QuantityMeasurmentAppTest {
     public void testConvertToBaseUnit_CentimetersToInches() {
         assertEquals(12.0, LengthUnit.CENTIMETERS.toInches(30.48), EPSILON);
     }
-    /* =========================================================
-       9–12 : Convert FROM Base Unit (Inches)
-       ========================================================= */
+    /* 9–12 : Convert FROM Base Unit (Inches) */
     @Test
     public void testConvertFromBaseUnit_InchesToFeet() {
         assertEquals(1.0, LengthUnit.FEET.fromInches(12.0), EPSILON);
@@ -65,9 +59,7 @@ public class QuantityMeasurmentAppTest {
     public void testConvertFromBaseUnit_InchesToCentimeters() {
         assertEquals(30.48, LengthUnit.CENTIMETERS.fromInches(12.0), EPSILON);
     }
-    /* =========================================================
-       13 : Equality
-       ========================================================= */
+    /* 13 : Equality */
     @Test
     public void testQuantityLengthRefactored_Equality() {
         Length oneFoot = new Length(1.0, LengthUnit.FEET);
